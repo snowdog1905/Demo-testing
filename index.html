@@ -875,7 +875,7 @@ var _hmt = _hmt || [];
         const signedErr = Math.round(now - (state.roundStartTime + nearest * P));
         const absErr = Math.abs(signedErr);
         const perfectWin = Math.min(100, P * 0.18);
-        const goodWin = Math.min(210, P * 0.35);
+        const goodWin = Math.min(210, P * 0.42);
         const isScoredBeat = nearest >= lv.warmupBeats;
 
         if (isScoredBeat && absErr > goodWin) {
@@ -895,7 +895,7 @@ var _hmt = _hmt || [];
           return;
         }
 
-        if (absErr > Math.min(260, P * 0.44)) return;
+        if (absErr > Math.min(260, P * 0.48)) return;
 
         state.tappedBeats.add(nearest);
 
@@ -1140,7 +1140,7 @@ var _hmt = _hmt || [];
             state.dustAlpha = Math.max(0, state.dustAlpha - dt * 0.003);
           }
 
-          const missGrace = Math.min(220, P * 0.37);
+          const missGrace = Math.min(220, P * 0.43);
           for (let b = lv.warmupBeats; b < totalBeats; b++) {
             if (elapsed > b * P + missGrace && !state.tappedBeats.has(b)) {
               state.tappedBeats.add(b);
